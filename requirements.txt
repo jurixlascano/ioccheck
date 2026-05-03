@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOC Toolkit — IOC Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/main.css" />
+</head>
+<body>
+  <!-- Scan grid background -->
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="scanline" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-bracket">[</span>
+        <span class="logo-text">SOC</span>
+        <span class="logo-sub">TOOLKIT</span>
+        <span class="logo-bracket">]</span>
+        <span class="logo-version">v2.1</span>
+      </div>
+      <nav class="nav">
+        <span class="nav-item active" data-view="analyze">ANALYZE</span>
+        <a href="/settings" class="nav-item">SETTINGS</a>
+        <span class="status-dot" id="statusDot" title="System status"></span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Search Panel -->
+    <section class="search-panel">
+      <div class="panel-label">// IOC INTELLIGENCE LOOKUP</div>
+
+      <div class="search-row">
+        <div class="ioc-input-wrap">
+          <div class="ioc-type-badge" id="iocTypeBadge">AUTO</div>
+          <input
+            type="text"
+            id="iocInput"
+            class="ioc-input"
+            placeholder="Enter IP, domain, URL, or file hash..."
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="600"
+          />
+          <button class="clear-btn" id="clearBtn" title="Clear" style="display:none">✕</button>
+        </div>
+        <button class="analyze-btn" id="analyzeBtn">
+          <span class="btn-text">ANALYZE</span>
+          <span class="btn-icon">▶</span>
+        </button>
+      </div>
+
+      <div class="search-hints">
+        <span>Examples:</span>
+        <button class="hint-pill" data-value="8.8.8.8">8.8.8.8</button>
+        <button class="hint-pill" data-value="malware.example.com">malware.example.com</button>
+        <button class="hint-pill" data-value="44d88612fea8a8f36de82e1278abb02f">MD5 hash</button>
+      </div>
+
+      <div class="input-error" id="inputError" role="alert"></div>
+    </section>
+
+    <!-- Results Panel -->
+    <section class="results-panel" id="resultsPanel" style="display:none">
+
+      <!-- IOC Summary Bar -->
+      <div class="summary-bar" id="summaryBar">
+        <div class="summary-ioc">
+          <span class="summary-label">IOC</span>
+          <span class="summary-value" id="summaryIoc"></span>
+          <span class="summary-type-badge" id="summaryType"></span>
+        </div>
+        <div class="summary-stats">
+          <div class="stat-box">
+            <div class="stat-num" id="statTotal">—</div>
+            <div class="stat-lbl">SOURCES</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statHits">—</div>
+            <div class="stat-lbl">HITS</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statMalicious">—</div>
+            <div class="stat-lbl">MALICIOUS</div>
+          </div>
+        </div>
+        <div class="verdict-badge" id="verdictBadge">
+          <span class="verdict-icon" id="verdictIcon"></span>
+          <span class="verdict-text" id="verdictText"></span>
+        </div>
+      </div>
+
+      <!-- Progress bar (loading state) -->
+      <div class="progress-wrap" id="progressWrap" style="display:none">
+        <div class="progress-bar" id="progressBar"></div>
+        <div class="progress-label" id="progressLabel">Querying intelligence sources...</div>
+      </div>
+
+      <!-- Results Table -->
+      <div class="results-table-wrap">
+        <table class="results-table" id="resultsTable">
+          <thead>
+            <tr>
+              <th>SOURCE</th>
+              <th>STATUS</th>
+              <th>THREAT LEVEL</th>
+              <th>DETAILS</th>
+              <th>TIME</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Enrichment Details -->
+      <div class="enrichment-panel" id="enrichmentPanel" style="display:none">
+        <div class="panel-label">// ENRICHMENT DETAILS</div>
+        <div class="enrichment-grid" id="enrichmentGrid"></div>
+      </div>
+
+      <div class="results-footer">
+        <span id="resultTimestamp"></span>
+        <button class="copy-btn" id="copyBtn">⎘ COPY REPORT</button>
+        <button class="new-btn" id="newBtn">+ NEW LOOKUP</button>
+      </div>
+    </section>
+
+    <!-- Empty state -->
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">◈</div>
+      <div class="empty-title">Intelligence Console Ready</div>
+      <div class="empty-sub">Enter an IOC above to begin enrichment across 20+ threat intelligence sources</div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <span>SOC TOOLKIT WEB</span>
+    <span class="footer-sep">|</span>
+    <span>30+ FREE INTEL SOURCES</span>
+    <span class="footer-sep">|</span>
+    <span>INTERNAL USE ONLY</span>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
